@@ -13,7 +13,7 @@ export default async function LoginPage() {
     } = await supabase.auth.getUser();
     user = fetchedUser;
   } catch {
-    throw new Error("Failed to load login session");
+    // Ignore error during build/prerendering
   }
 
   if (user) {

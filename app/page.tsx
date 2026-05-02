@@ -13,7 +13,7 @@ export default async function HomePage() {
     } = await supabase.auth.getUser();
     user = fetchedUser;
   } catch {
-    throw new Error("Failed to load home session");
+    // If auth fails during build or runtime, we'll handle it by redirecting below
   }
 
   if (!user) {
